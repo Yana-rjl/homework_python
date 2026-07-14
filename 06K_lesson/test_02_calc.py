@@ -6,7 +6,7 @@ from selenium.webdriver.support import expected_conditions as EC
 def test_calculator():
     driver = webdriver.Chrome()
     driver.maximize_window()
-    wait = WebDriverWait(driver, 10)
+    wait = WebDriverWait(driver, 50)
     driver.get(
         "https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html")
 
@@ -17,17 +17,17 @@ def test_calculator():
     delay_input.send_keys("45")
 
     # Нажмите на кнопки: 7 + 8 =
-    buttons = {
-            "7": "button[value='7'], button:contains('7'), input[value='7']",
-            "+": "button[value='+'], button:contains('+'), input[value='+']",
-            "8": "button[value='8'], button:contains('8'), input[value='8']",
-            "=": "button[value='='], button:contains('='), input[value='=']",
-        }
+    driver.find_element(By.XPATH, "//span[text()='7']").click()
+    driver.find_element(By.XPATH, "//span[text()='+']").click()
+    driver.find_element(By.XPATH, "//span[text()='8']").click()
+    driver.find_element(By.XPATH, "//span[text()='=']").click()
+
     # Проверьте что в окне отобразился результат 15 через 45 сек
-    result_el = wait.until(EC.visibility_of_element_located(
-        (By.CLASS_NAME, "screen")))
-    assert result_el.is_displayed()
-    result_text = result_el.text.strip()
-    assert result_text != "15"
+    result = wait.until(
+    EC.text_to_be_present_in_element(
+        (By.CLASS_NAME, "screen"), "15"
+    )
+    )
+    assert result == "15"
     
     driver.quit()

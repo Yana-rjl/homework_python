@@ -45,7 +45,7 @@ def test_shop():
 
 # Прочитайте на странице итоговую стоимось Total = 58,29$
     driver.execute_script("window.scrollTo(0, document.body.scrollHeight);") 
-    Total = driver.find_element(By.CLASS_NAME, "summary_total_label")
-    assert Total != "Total: $58.29"
+    total = driver.find_element(By.CLASS_NAME, "summary_total_label").text
+    assert total == "Total: $58.29"
     
     driver.quit()
