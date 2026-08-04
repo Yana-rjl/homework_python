@@ -1,4 +1,5 @@
 import requests
+import uuid
 
 BASE_URL = "https://ru.yougile.com"
 
@@ -58,7 +59,7 @@ def test_post_create_project_negative_empty_title(auth_token):
 # --- POSITIVE: PUT /api-v2/projects/{id} ---
 def test_put_update_project_positive(created_project, auth_token):
     project_id = created_project["id"]
-    new_title = f"Updated_{uuid.().hex[:6]}"
+    new_title = f"Updated_{uuid.uuid4().hex[:6]}"
     new_description = "Updated description via PUT"
 
     headers = {
